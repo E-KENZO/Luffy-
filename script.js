@@ -53,7 +53,7 @@ async function lookupRobloxUser() {
   document.getElementById('summaryUsername')?.replaceChildren(document.createTextNode('-'));
   setVisible(info, false); setVisible(verified, false); setVisible(errorBox, false);
   if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
-    if (errorBox) { errorBox.textContent = 'សូមបញ្ចូល Username ត្រឹមត្រូវ (3–20 តួអក្សរ)។'; setVisible(errorBox, true); }
+    if (errorBox) { errorBox.textContent = 'សូមបញ្ចូល Username ត្រឹមត្រូវ (kimsswy)'; setVisible(errorBox, true); }
     return;
   }
   setVisible(loading, true);
