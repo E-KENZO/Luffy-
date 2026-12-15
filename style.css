@@ -1776,3 +1776,12 @@ textarea,
     color: #172554 !important;
 }
    
+.player-box {
+    background: #B9F3FF !important;
+    color: #172554 !important;
+}
+
+.player-box h2,
+.player-box p {
+    color: #172554;
+}
