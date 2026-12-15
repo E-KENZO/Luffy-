@@ -228,7 +228,7 @@ async function beginPayment() {
 
   try {
     const response = await fetch(
-      'https://jn-telegram-api.azhary01966.workers.dev/order-2',
+      'https://jn-telegram-api.azhary01966.workers.dev/order-3',
       {
         method: 'POST',
         headers: {
