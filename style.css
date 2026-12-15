@@ -1785,3 +1785,32 @@ textarea,
 .player-box p {
     color: #172554;
 }
+/* LIGHT BLUE GAME AND ROBLOX SECTIONS */
+
+.games,
+.player-box {
+    background: #B9F3FF !important;
+    color: #172554 !important;
+}
+
+/* SECTION TITLES */
+
+.games h2,
+.player-box h2 {
+    color: #172554 !important;
+}
+
+/* DESCRIPTION TEXT */
+
+.player-box p,
+.games p {
+    color: #172554;
+}
+
+/* GAME CARD */
+
+.game-card {
+    background: #ffffff !important;
+    color: #172554 !important;
+}
+   
