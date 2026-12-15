@@ -1695,3 +1695,8 @@ textarea,
 .roblox-header .brand-info p {
     font-size: 13px;
 }
+.player-box,
+.game-section {
+    background: #b9f3ff !important;
+    color: #172554;
+}
