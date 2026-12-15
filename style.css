@@ -1700,3 +1700,79 @@ textarea,
     background: #b9f3ff !important;
     color: #172554;
 }
+/* ROBLOX BRAND HEADER */
+
+.roblox-header {
+    width: 100%;
+    min-height: 105px;
+    padding: 12px 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    background: linear-gradient(
+        120deg,
+        #00cfff,
+        #168bff,
+        #5145ff
+    );
+
+    box-shadow: 0 5px 20px rgba(0,150,255,.25);
+    border-radius: 0 0 22px 22px;
+}
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.brand-logo {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #8beaff;
+
+    box-shadow: 0 0 12px #00d9ff;
+}
+
+.brand-info h2 {
+    color: white;
+    font-size: 21px;
+    font-weight: 900;
+    margin: 0;
+}
+
+.brand-info p {
+    color: white;
+    font-size: 14px;
+    margin: 4px 0 0;
+}
+
+.back-btn,
+.home-btn {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.2);
+    color: white;
+    font-size: 22px;
+}
+
+/* LIGHT BLUE PLAYER BOX */
+
+.player-box {
+    background: #b9f3ff !important;
+    color: #172554 !important;
+}
+   
