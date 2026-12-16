@@ -1878,3 +1878,23 @@ textarea,
     border-radius: 16px;
 }
    
+.snow {
+    position: fixed;
+    top: -10px;
+    background: #ffffff;
+    border-radius: 50%;
+    opacity: .9;
+    pointer-events: none;
+    animation: snowFall linear infinite;
+    z-index: 9999;
+}
+
+@keyframes snowFall {
+    from {
+        transform: translateY(-10px);
+    }
+    to {
+        transform: translateY(110vh);
+    }
+}
+   
