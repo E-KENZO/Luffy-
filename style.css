@@ -1968,3 +1968,24 @@ textarea,
     }
 }
    
+/* ===== FORCE LUFFY HEADER BLUE + LIGHT BLUE ===== */
+
+header.header,
+.header,
+.ff-header {
+    background: linear-gradient(
+        135deg,
+        #2196f3 0%,
+        #42c5e8 55%,
+        #b3f0ff 100%
+    ) !important;
+
+    box-shadow: 0 8px 25px rgba(33,150,243,.3) !important;
+}
+
+.header .logo-text h1,
+.header .logo-text p,
+.ff-header .ff-title {
+    color: #ffffff !important;
+}
+   
