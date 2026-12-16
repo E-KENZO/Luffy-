@@ -1989,3 +1989,29 @@ header.header,
     color: #ffffff !important;
 }
    
+/* ===== LUFFY HEADER BLUE + ICE BLUE ===== */
+
+body header.header,
+body .header {
+    background: linear-gradient(
+        120deg,
+        #168bfa 0%,
+        #35c5f0 50%,
+        #b9f3ff 100%
+    ) !important;
+
+    background-color: #35c5f0 !important;
+    box-shadow: 0 8px 25px rgba(22,139,250,.30) !important;
+    border-bottom: 1px solid rgba(255,255,255,.5);
+}
+
+body .header .logo-text h1,
+body .header .logo-text p {
+    color: #ffffff !important;
+}
+
+body .header .menu-btn {
+    background: rgba(255,255,255,.25) !important;
+    border: 1px solid rgba(255,255,255,.5);
+}
+   
