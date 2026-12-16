@@ -257,8 +257,8 @@ async function beginPayment() {
     }
 
   } catch (error) {
-    console.error('Telegram notification error:', error);
-    alert('មិនអាចផ្ញើការជូនដំណឹងទៅ Telegram បានទេ។ សូមសាកល្បងម្ដងទៀត។');
+  console.error('Telegram notification error:', error);
+  alert('បញ្ហាផ្ញើទៅ Telegram៖ ' + error.message);
   }
 }
 
