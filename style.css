@@ -2129,3 +2129,24 @@ button.menu-btn img {
     border-radius: 5px;
     background: white;
 }
+.menu-btn {
+    width: 52px !important;
+    height: 52px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(120deg,#168BFA,#35C5F0,#B9F3FF) !important;
+    border: 2px solid white !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 0 !important;
+}
+
+.menu-btn span {
+    display: block !important;
+    width: 23px !important;
+    height: 3px !important;
+    border-radius: 5px !important;
+    background: white !important;
+}
