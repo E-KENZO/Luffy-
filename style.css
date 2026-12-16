@@ -2039,3 +2039,27 @@ body .header .menu-btn {
     clip-path: circle(50%);
 }
    
+.menu-btn {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px;
+    border-radius: 50% !important;
+    background: #168BFA !important;
+    border: 3px solid #fff !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.menu-btn span {
+    display: block;
+    width: 25px;
+    height: 4px;
+    border-radius: 5px;
+    background: white;
+}
+   
