@@ -152,13 +152,16 @@ function closeOrderResult() {
 
 window.closeOrderResult = closeOrderResult;
 
+
 function checkOrderStatus(orderId) {
   clearInterval(orderCheckTimer);
 
   let finished = false;
+  let checking = false;
 
   const check = async () => {
-    if (finished) return;
+    if (finished || checking) return;
+    checking = true;
 
     try {
       const response = await fetch(
@@ -171,34 +174,39 @@ function checkOrderStatus(orderId) {
 
       if (!response.ok || !result.success) return;
 
-      if (
-        result.status === 'approved' ||
-        result.status === 'cancelled'
+      if (result.status === 'delivered') {
+        finished = true;
+        clearInterval(orderCheckTimer);
+        closePaymentModal();
+
+        showOrderResult(
+          'ការបញ្ជាទិញជោគជ័យ!',
+          'Robux ត្រូវបានបញ្ជូនទៅគណនី Roblox របស់អ្នករួចរាល់។'
+        );
+      } else if (
+        ['cancelled', 'failed', 'supplier_error'].includes(result.status)
       ) {
         finished = true;
         clearInterval(orderCheckTimer);
         closePaymentModal();
 
-        if (result.status === 'approved') {
-          showOrderResult(
-            'ការបញ្ជាទិញជោគជ័យ!',
-            'ការបញ្ជាទិញរបស់អ្នកត្រូវបានអនុម័តជោគជ័យ!'
-          );
-        } else {
-          showOrderResult(
-            'ការបញ្ជាទិញត្រូវបានបោះបង់',
-            'សូមទាក់ទង Admin ដើម្បីសាកសួរព័ត៌មានបន្ថែម។'
-          );
-        }
+        showOrderResult(
+          'ការបញ្ជាទិញមិនបានជោគជ័យ',
+          result.supplierError ||
+          'សូមទាក់ទង Admin ដើម្បីពិនិត្យការបញ្ជាទិញរបស់អ្នក។'
+        );
       }
     } catch (error) {
       console.error('Order status check error:', error);
+    } finally {
+      checking = false;
     }
   };
 
   check();
-  orderCheckTimer = setInterval(check, 3000);
+  orderCheckTimer = setInterval(check, 5000);
 }
+
 
 
 async function beginPayment() {
