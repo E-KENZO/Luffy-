@@ -66,7 +66,7 @@ async function lookupRobloxUser() {
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || data.success === false || data.error) {
-      throw new Error(data.message || data.error?.message || data.error || 'រកមិនឃើញ Roblox Username នេះទេ។');
+      throw new Error(data.message || data.error?.message || data.error || 'រកមិនឃើញ Roblox Username នេះទេ');
     }
     const user = normalizeRobloxResponse(data);
     if (!user.id || !user.username) throw new Error('API បានឆ្លើយតប ប៉ុន្តែទិន្នន័យ Username/User ID មិនពេញលេញ។');
@@ -86,7 +86,7 @@ async function lookupRobloxUser() {
   } catch (err) {
     if (errorBox) {
       errorBox.textContent = err.message.includes('Failed to fetch')
-        ? 'មិនអាចភ្ជាប់ API បានទេ។ សូមពិនិត្យថា Cloudflare Worker បាន Deploy ហើយ និងបើក CORS។'
+        ? 'ការពិនិត្យឈ្មោះកំពុងមានការរអាក់រអួលសុំធ្វើការរង់ចាំឬចុចម្ដងទៀត'
         : err.message;
       setVisible(errorBox, true);
     }
@@ -99,7 +99,7 @@ async function lookupRobloxUser() {
 function selectPackage(card) {
   if (!verifiedRobloxUser) {
     const errorBox = document.getElementById('lookupError');
-    if (errorBox) { errorBox.textContent = 'សូមស្វែងរក និងផ្ទៀងផ្ទាត់ Roblox Username ជាមុនសិន។'; setVisible(errorBox, true); }
+    if (errorBox) { errorBox.textContent = ''; setVisible(errorBox, true); }
     document.getElementById('robloxLookup')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
@@ -210,7 +210,7 @@ async function beginPayment() {
   }
 
   if (!selectedRobuxPackage) {
-    alert('សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន!');
+    alert('សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន');
     return;
   }
 
