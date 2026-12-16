@@ -2015,3 +2015,27 @@ body .header .menu-btn {
     border: 1px solid rgba(255,255,255,.5);
 }
    
+/* MENU ROUND BUTTON */
+.menu-btn {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px;
+    min-height: 52px;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 2px solid rgba(255,255,255,.8) !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-btn img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    border-radius: 50% !important;
+    clip-path: circle(50%);
+}
+   
