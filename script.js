@@ -393,3 +393,36 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 });
+/* ===== LUFFY WHITE SNOWFLAKES ❄️ ===== */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    if (document.querySelector('.snow-container')) return;
+
+    const container = document.createElement('div');
+    container.className = 'snow-container';
+
+    Object.assign(container.style, {
+        position: 'fixed',
+        inset: '0',
+        overflow: 'hidden',
+        pointerEvents: 'none',
+        zIndex: '9998'
+    });
+
+    document.body.appendChild(container);
+
+    for (let i = 0; i < 35; i++) {
+        const snow = document.createElement('span');
+
+        snow.className = 'snow';
+        snow.textContent = '❄️';
+
+        snow.style.left = Math.random() * 100 + 'vw';
+        snow.style.fontSize = (12 + Math.random() * 14) + 'px';
+        snow.style.animationDuration = (6 + Math.random() * 10) + 's';
+        snow.style.animationDelay = (Math.random() * 10) + 's';
+
+        container.appendChild(snow);
+    }
+});
