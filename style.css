@@ -1951,4 +1951,20 @@ textarea,
         transform: translateY(110vh) rotate(360deg);
     }
 }
+  
+.snow {
+    position: absolute;
+    top: -30px;
+    color: white;
+    background: transparent !important;
+    opacity: .9;
+    animation: snowFall linear infinite;
+    text-shadow: 0 0 6px white;
+}
+
+@keyframes snowFall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
    
