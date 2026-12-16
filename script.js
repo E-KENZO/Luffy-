@@ -219,7 +219,7 @@ async function beginPayment() {
 
   if (qrImage) {
     qrImage.src =
-      'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2966';
+      'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3031';
 
     qrImage.onerror = () => {
       alert('មិនអាចទាញរូប KHQR បានទេ។');
