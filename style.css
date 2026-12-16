@@ -33,7 +33,7 @@ img{
     top:-10px;
     width:6px;
     height:6px;
-    background: #22c55e;
+    background: #ffffff;
     border-radius:50%;
     opacity:.9;
     pointer-events:none;
@@ -1895,6 +1895,60 @@ textarea,
     }
     to {
         transform: translateY(110vh);
+    }
+}
+   
+/* ===== WHITE SNOWFLAKE ❄️ ===== */
+
+.snow{
+    position: fixed;
+    top: -30px;
+    width: auto;
+    height: auto;
+    background: transparent !important;
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    opacity: .95;
+    pointer-events: none;
+    z-index: 9999;
+    animation: snowFall linear infinite;
+    text-shadow: 0 0 6px rgba(255,255,255,.8);
+}
+
+@keyframes snowFall{
+    0%{
+        transform: translateY(-30px) rotate(0deg);
+    }
+    100%{
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+   
+/* ===== WHITE SNOWFLAKE ❄️ ===== */
+
+.snow{
+    position: fixed;
+    top: -30px;
+    width: auto;
+    height: auto;
+    background: transparent !important;
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    opacity: .95;
+    pointer-events: none;
+    z-index: 9999;
+    animation: snowFall linear infinite;
+    text-shadow: 0 0 6px rgba(255,255,255,.8);
+}
+
+@keyframes snowFall{
+    0%{
+        transform: translateY(-30px) rotate(0deg);
+    }
+    100%{
+        transform: translateY(110vh) rotate(360deg);
     }
 }
    
