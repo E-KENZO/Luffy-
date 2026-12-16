@@ -2174,3 +2174,19 @@ button.menu-btn img {
   background: white;
   border-radius: 5px;
 }
+
+header .menu-btn span,
+.menu-btn span {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 24px !important;
+    height: 3px !important;
+    min-height: 3px !important;
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    transform: none !important;
+}
