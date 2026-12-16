@@ -247,7 +247,7 @@ async function beginPayment() {
           userId: String(verifiedRobloxUser.id),
           displayName: verifiedRobloxUser.displayName || '',
           packageName: selectedRobuxPackage.name,
-          price: '$' + selectedRobuxPackage.price.toFixed(2)
+          price: selectedRobuxPackage.price
         })
       }
     );
