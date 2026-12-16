@@ -2080,3 +2080,24 @@ body .header .menu-btn {
     object-fit: cover;
     border-radius: 50% !important;
 }
+button.menu-btn {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+button.menu-btn img {
+    display: block !important;
+    width: 52px !important;
+    height: 52px !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    clip-path: circle(50%) !important;
+}
