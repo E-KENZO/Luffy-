@@ -2101,3 +2101,31 @@ button.menu-btn img {
     border-radius: 50% !important;
     clip-path: circle(50%) !important;
 }
+.menu-btn {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(
+        120deg,
+        #168BFA,
+        #35C5F0,
+        #B9F3FF
+    ) !important;
+    border: 2px solid white !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 0 !important;
+    box-shadow: 0 4px 12px rgba(22,139,250,.3);
+}
+
+.menu-btn span {
+    display: block;
+    width: 23px;
+    height: 3px;
+    border-radius: 5px;
+    background: white;
+}
