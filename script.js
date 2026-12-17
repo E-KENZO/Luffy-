@@ -426,3 +426,35 @@ document.addEventListener('DOMContentLoaded', function () {
         container.appendChild(snow);
     }
 });
+async function saveQrCode() {
+  const img = document.getElementById('khqrImage');
+
+  if (!img || !img.src) {
+    alert('រកមិនឃើញរូប QR ទេ!');
+    return;
+  }
+
+  try {
+    const response = await fetch(img.src);
+
+    if (!response.ok) throw new Error('Download failed');
+
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'LUFFY-KHQR.png';
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+  } catch (error) {
+    alert('មិនអាច Save QR បានទេ។ សូមពិនិត្យការភ្ជាប់រូប QR។');
+  }
+}
+
+window.saveQrCode = saveQrCode;
