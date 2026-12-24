@@ -414,11 +414,14 @@ async function applyCoupon() {
 
   couponDiscount = 0;
 
-  if (coupons["10"].includes(code)) {
+    if (coupons["10"].includes(code)) {
     couponDiscount = 10;
+
   } else if (coupons["20"].includes(code)) {
     couponDiscount = 20;
-  else {
+
+  } else {
+
     const msg = document.getElementById("couponMessage");
 
     if(msg){
@@ -433,7 +436,7 @@ async function applyCoupon() {
     }
 
     return;
-  }
+    }
 
   couponCode = code;
 
@@ -448,16 +451,12 @@ async function applyCoupon() {
 
   const msg = document.getElementById("couponMessage");
 
-msg.textContent = "✅ Coupon បានប្រើ (" + couponDiscount + "% OFF)";
+msg.textContent = "✅ Coupon បានប្រើ (" + couponDiscount + "% )";
 msg.style.color = "#16a34a";
-}
 
-const couponBox = document.querySelector(".coupon-box");
-
-if(couponBox){
-    couponBox.style.border =
-    "2px solid #22c55e";
 }
+  
+
 document.addEventListener('DOMContentLoaded', () => {
   initBanner();
 
