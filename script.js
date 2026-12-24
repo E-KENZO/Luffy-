@@ -399,22 +399,7 @@ banner.src = bannerImages[current];
 
 updateDots();
 
-timer = setInterval(() => {
-    current++;
-
-    if(current >= bannerImages.length){
-        current = 0;
-    }
-
-    banner.style.opacity = "0";
-
-    setTimeout(()=>{
-        banner.src = bannerImages[current];
-        updateDots();
-        banner.style.opacity = "1";
-    },400);
-
-},5000);
+restartAuto();
 }
 async function applyCoupon() {
   if (!selectedRobuxPackage) {
