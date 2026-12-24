@@ -553,3 +553,11 @@ async function saveQrCode() {
 }
 
 window.saveQrCode = saveQrCode;
+window.onerror = function(message, source, line){
+    alert(
+      "JS Error:\n" +
+      message +
+      "\nLine: " +
+      line
+    );
+};
