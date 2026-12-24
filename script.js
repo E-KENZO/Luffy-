@@ -423,16 +423,9 @@ async function applyCoupon() {
   const code = document.getElementById("couponCode").value.trim().toUpperCase();
 
   
-  couponDiscount = 0;
-
-    if (coupons["10"].includes(code)) {
-    couponDiscount = 10;
-
-  } else if (coupons["20"].includes(code)) {
-    couponDiscount = 20;
-
-  } else {
-
+  if (data) {
+    couponDiscount = data.discount;
+} else {
     const msg = document.getElementById("couponMessage");
 
     if(msg){
@@ -440,14 +433,8 @@ async function applyCoupon() {
         msg.style.color = "#ef4444";
     }
 
-    const box = document.querySelector(".coupon-box");
-
-    if(box){
-        box.style.border = "2px solid #ef4444";
-    }
-
     return;
-    }
+  }
 
   couponCode = code;
 
