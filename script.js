@@ -224,7 +224,24 @@ function checkOrderStatus(orderId) {
   orderCheckTimer = setInterval(check, 5000);
 }
 
+function showNotify(message){
 
+    const box = document.getElementById("notifyBox");
+    const text = document.getElementById("notifyText");
+
+    text.textContent = message;
+
+    box.classList.add("show");
+
+    box.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
+    setTimeout(()=>{
+        box.classList.remove("show");
+    },3000);
+}
 
 async function beginPayment() {
   if (!verifiedRobloxUser) {
