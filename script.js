@@ -19,105 +19,105 @@ window.openMenu = openMenu;
 window.closeMenu = closeMenu;
 
 function setVisible(element, visible) {
-if (element) element.style.display = visible ? (element.id === 'player-info' ? 'flex' : 'block') : 'none';
+  if (element) element.style.display = visible ? (element.id === 'player-info' ? 'flex' : 'block') : 'none';
 }
 function getValue(obj, paths) {
-for (const path of paths) {
-const value = path.split('.').reduce((v, key) => v && v[key] !== undefined ? v[key] : undefined, obj);
-if (value !== undefined && value !== null && value !== '') return value;
-}
-return null;
+  for (const path of paths) {
+    const value = path.split('.').reduce((v, key) => v && v[key] !== undefined ? v[key] : undefined, obj);
+    if (value !== undefined && value !== null && value !== '') return value;
+  }
+  return null;
 }
 function normalizeRobloxResponse(data) {
-const user = data?.user || data?.data?.user || data?.result?.user || data?.data || data?.result || data;
-const avatar = getValue(data, ['avatarUrl','avatar','imageUrl','thumbnailUrl','data.avatarUrl','data.avatar','user.avatarUrl','user.avatar','result.avatarUrl','result.avatar']);
-const nestedThumb = getValue(data, ['thumbnails.data.0.imageUrl','thumbnail.data.0.imageUrl','avatar.data.0.imageUrl']);
-return {
-id: getValue(user, ['id','userId','user_id']) || getValue(data, ['userId','user_id','id']),
-username: getValue(user, ['name','username','userName']) || getValue(data, ['username','name']),
-displayName: getValue(user, ['displayName','display_name']) || getValue(data, ['displayName','display_name']),
-avatar: typeof avatar === 'string' ? avatar : (typeof nestedThumb === 'string' ? nestedThumb : getValue(avatar, ['imageUrl','url']))
-};
+  const user = data?.user || data?.data?.user || data?.result?.user || data?.data || data?.result || data;
+  const avatar = getValue(data, ['avatarUrl','avatar','imageUrl','thumbnailUrl','data.avatarUrl','data.avatar','user.avatarUrl','user.avatar','result.avatarUrl','result.avatar']);
+  const nestedThumb = getValue(data, ['thumbnails.data.0.imageUrl','thumbnail.data.0.imageUrl','avatar.data.0.imageUrl']);
+  return {
+    id: getValue(user, ['id','userId','user_id']) || getValue(data, ['userId','user_id','id']),
+    username: getValue(user, ['name','username','userName']) || getValue(data, ['username','name']),
+    displayName: getValue(user, ['displayName','display_name']) || getValue(data, ['displayName','display_name']),
+    avatar: typeof avatar === 'string' ? avatar : (typeof nestedThumb === 'string' ? nestedThumb : getValue(avatar, ['imageUrl','url']))
+  };
 }
 
 async function lookupRobloxUser() {
-const input = document.getElementById('player-id');
-const button = document.getElementById('checkPlayerBtn');
-const loading = document.getElementById('loading');
-const errorBox = document.getElementById('lookupError');
-const info = document.getElementById('player-info');
-const verified = document.getElementById('verifiedMessage');
-const username = (input?.value || '').trim();
-verifiedRobloxUser = null;
-selectedRobuxPackage = null;
-document.querySelectorAll('.package-card.selected').forEach(card => card.classList.remove('selected'));
-document.getElementById('selectedPackage')?.replaceChildren(document.createTextNode('មិនទាន់ជ្រើសរើស'));
-document.getElementById('selectedPrice')?.replaceChildren(document.createTextNode('$0.00'));
-document.getElementById('summaryUsername')?.replaceChildren(document.createTextNode('-'));
-setVisible(info, false); setVisible(verified, false); setVisible(errorBox, false);
-if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
-if (errorBox) { errorBox.textContent = 'សូមបញ្ចូល Username ត្រឹមត្រូវ (kimsswy)'; setVisible(errorBox, true); }
-return;
-}
-setVisible(loading, true);
-if (button) { button.disabled = true; button.textContent = 'កំពុងស្វែងរក...'; }
-try {
-const response = await fetch(ROBLOX_API_PROXY, {
-method: 'POST',
-headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-body: JSON.stringify({ username })
-});
-const data = await response.json().catch(() => ({}));
-if (!response.ok || data.success === false || data.error) {
-throw new Error(data.message || data.error?.message || data.error || 'រកមិនឃើញ Roblox Username នេះទេ');
-}
-const user = normalizeRobloxResponse(data);
-if (!user.id || !user.username) throw new Error('API បានឆ្លើយតប ប៉ុន្តែទិន្នន័យ Username/User ID មិនពេញលេញ។');
-verifiedRobloxUser = user;
-document.getElementById('player-name').textContent = user.displayName || user.username;
-document.getElementById('robloxUsername').textContent = user.username;
-document.getElementById('player-id-show').textContent = String(user.id);
-const avatarImg = document.getElementById('robloxAvatar');
-if (avatarImg) {
-avatarImg.src = user.avatar || 'assets/icons/player.png';
-avatarImg.onerror = () => { avatarImg.onerror = null; avatarImg.src = 'assets/icons/player.png'; };
-}
-setVisible(info, true); setVisible(verified, true);
-const summaryUser = document.getElementById('summaryUsername');
-if (summaryUser) summaryUser.textContent = user.username;
-document.getElementById('packageSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-} catch (err) {
-if (errorBox) {
-errorBox.textContent = err.message.includes('Failed to fetch')
-? 'ការពិនិត្យឈ្មោះកំពុងមានការរអាក់រអួលសុំធ្វើការរង់ចាំឬចុចម្ដងទៀត'
-: err.message;
-setVisible(errorBox, true);
-}
-} finally {
-setVisible(loading, false);
-if (button) { button.disabled = false; button.textContent = 'ស្វែងរកអ្នកប្រើប្រាស់'; }
-}
+  const input = document.getElementById('player-id');
+  const button = document.getElementById('checkPlayerBtn');
+  const loading = document.getElementById('loading');
+  const errorBox = document.getElementById('lookupError');
+  const info = document.getElementById('player-info');
+  const verified = document.getElementById('verifiedMessage');
+  const username = (input?.value || '').trim();
+  verifiedRobloxUser = null;
+  selectedRobuxPackage = null;
+  document.querySelectorAll('.package-card.selected').forEach(card => card.classList.remove('selected'));
+  document.getElementById('selectedPackage')?.replaceChildren(document.createTextNode('មិនទាន់ជ្រើសរើស'));
+  document.getElementById('selectedPrice')?.replaceChildren(document.createTextNode('$0.00'));
+  document.getElementById('summaryUsername')?.replaceChildren(document.createTextNode('-'));
+  setVisible(info, false); setVisible(verified, false); setVisible(errorBox, false);
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
+    if (errorBox) { errorBox.textContent = 'សូមបញ្ចូល Username ត្រឹមត្រូវ (kimsswy)'; setVisible(errorBox, true); }
+    return;
+  }
+  setVisible(loading, true);
+  if (button) { button.disabled = true; button.textContent = 'កំពុងស្វែងរក...'; }
+  try {
+    const response = await fetch(ROBLOX_API_PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ username })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || data.success === false || data.error) {
+      throw new Error(data.message || data.error?.message || data.error || 'រកមិនឃើញ Roblox Username នេះទេ');
+    }
+    const user = normalizeRobloxResponse(data);
+    if (!user.id || !user.username) throw new Error('API បានឆ្លើយតប ប៉ុន្តែទិន្នន័យ Username/User ID មិនពេញលេញ។');
+    verifiedRobloxUser = user;
+    document.getElementById('player-name').textContent = user.displayName || user.username;
+    document.getElementById('robloxUsername').textContent = user.username;
+    document.getElementById('player-id-show').textContent = String(user.id);
+    const avatarImg = document.getElementById('robloxAvatar');
+    if (avatarImg) {
+      avatarImg.src = user.avatar || 'assets/icons/player.png';
+      avatarImg.onerror = () => { avatarImg.onerror = null; avatarImg.src = 'assets/icons/player.png'; };
+    }
+    setVisible(info, true); setVisible(verified, true);
+    const summaryUser = document.getElementById('summaryUsername');
+    if (summaryUser) summaryUser.textContent = user.username;
+    document.getElementById('packageSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (err) {
+    if (errorBox) {
+      errorBox.textContent = err.message.includes('Failed to fetch')
+        ? 'ការពិនិត្យឈ្មោះកំពុងមានការរអាក់រអួលសុំធ្វើការរង់ចាំឬចុចម្ដងទៀត'
+        : err.message;
+      setVisible(errorBox, true);
+    }
+  } finally {
+    setVisible(loading, false);
+    if (button) { button.disabled = false; button.textContent = 'ស្វែងរកអ្នកប្រើប្រាស់'; }
+  }
 }
 
 function selectPackage(card) {
-if (!verifiedRobloxUser) {
-const errorBox = document.getElementById('lookupError');
-if (errorBox) { errorBox.textContent = ''; setVisible(errorBox, true); }
-document.getElementById('robloxLookup')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-return;
-}
-document.querySelectorAll('.package-card').forEach(item => item.classList.remove('selected'));
-card.classList.add('selected');
-selectedRobuxPackage = {
-name: card.dataset.name,
-price: Number(card.dataset.price)
+  if (!verifiedRobloxUser) {
+    const errorBox = document.getElementById('lookupError');
+    if (errorBox) { errorBox.textContent = ''; setVisible(errorBox, true); }
+    document.getElementById('robloxLookup')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  document.querySelectorAll('.package-card').forEach(item => item.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedRobuxPackage = {
+  name: card.dataset.name,
+  price: Number(card.dataset.price)
 };
 
 document.getElementById('selectedPackage').textContent =
 selectedRobuxPackage.name;
 
 document.getElementById('selectedPrice').textContent =
-$${selectedRobuxPackage.price.toFixed(2)};
+`$${selectedRobuxPackage.price.toFixed(2)}`;
 
 finalPrice = selectedRobuxPackage.price;
 
@@ -128,275 +128,273 @@ document.getElementById("discountPrice").textContent =
 "$0.00";
 }
 function startPaymentCountdown() {
-clearInterval(paymentTimer);
-countdownSeconds = 120;
-const output = document.getElementById('paymentCountdown');
-const expired = document.getElementById('paymentExpired');
-setVisible(expired, false);
-const tick = () => {
-const m = String(Math.floor(countdownSeconds / 60)).padStart(2, '0');
-const s = String(countdownSeconds % 60).padStart(2, '0');
-if (output) output.textContent = ${m}:${s};
-if (countdownSeconds <= 0) {
-clearInterval(paymentTimer); setVisible(expired, true);
-} else countdownSeconds -= 1;
-};
-tick(); paymentTimer = setInterval(tick, 1000);
+  clearInterval(paymentTimer);
+  countdownSeconds = 120;
+  const output = document.getElementById('paymentCountdown');
+  const expired = document.getElementById('paymentExpired');
+  setVisible(expired, false);
+  const tick = () => {
+    const m = String(Math.floor(countdownSeconds / 60)).padStart(2, '0');
+    const s = String(countdownSeconds % 60).padStart(2, '0');
+    if (output) output.textContent = `${m}:${s}`;
+    if (countdownSeconds <= 0) {
+      clearInterval(paymentTimer); setVisible(expired, true);
+    } else countdownSeconds -= 1;
+  };
+  tick(); paymentTimer = setInterval(tick, 1000);
 }
 let orderCheckTimer = null;
 
 function closePaymentModal() {
-document.getElementById('khqrModal')?.classList.remove('active');
-clearInterval(paymentTimer);
-clearInterval(orderCheckTimer);
+  document.getElementById('khqrModal')?.classList.remove('active');
+  clearInterval(paymentTimer);
+  clearInterval(orderCheckTimer);
 }
 
+
 function showOrderResult(title, message) {
-const modal = document.getElementById('orderResultModal');
-if (!modal) return;
+  const modal = document.getElementById('orderResultModal');
+  if (!modal) return;
 
-document.getElementById('orderResultTitle').textContent = title;
-document.getElementById('orderResultMessage').textContent = message;
+  document.getElementById('orderResultTitle').textContent = title;
+  document.getElementById('orderResultMessage').textContent = message;
 
-modal.classList.add('show');
+  modal.classList.add('show');
 }
 
 function closeOrderResult() {
-document.getElementById('orderResultModal')
-?.classList.remove('show');
+  document.getElementById('orderResultModal')
+    ?.classList.remove('show');
 }
 
 window.closeOrderResult = closeOrderResult;
 
+
 function checkOrderStatus(orderId) {
-clearInterval(orderCheckTimer);
+  clearInterval(orderCheckTimer);
 
-let finished = false;
-let checking = false;
+  let finished = false;
+  let checking = false;
 
-const check = async () => {
-if (finished || checking) return;
-checking = true;
+  const check = async () => {
+    if (finished || checking) return;
+    checking = true;
 
-try {  
-  const response = await fetch(  
-    'https://jn-telegram-api.azhary01966.workers.dev/status?id=' +  
-    encodeURIComponent(orderId),  
-    { cache: 'no-store' }  
-  );  
+    try {
+      const response = await fetch(
+        'https://jn-telegram-api.azhary01966.workers.dev/status?id=' +
+        encodeURIComponent(orderId),
+        { cache: 'no-store' }
+      );
 
-  const result = await response.json();  
+      const result = await response.json();
 
-  if (!response.ok || !result.success) return;  
+      if (!response.ok || !result.success) return;
 
-  if (result.status === 'delivered') {  
-    finished = true;  
-    clearInterval(orderCheckTimer);  
-    closePaymentModal();  
+      if (result.status === 'delivered') {
+        finished = true;
+        clearInterval(orderCheckTimer);
+        closePaymentModal();
 
-    showOrderResult(  
-      'ការបញ្ជាទិញជោគជ័យ!',  
-      'Robux ត្រូវបានបញ្ជូនទៅគណនី Roblox របស់អ្នករួចរាល់។'  
-    );  
-  } else if (  
-    ['cancelled', 'failed', 'supplier_error'].includes(result.status)  
-  ) {  
-    finished = true;  
-    clearInterval(orderCheckTimer);  
-    closePaymentModal();  
+        showOrderResult(
+          'ការបញ្ជាទិញជោគជ័យ!',
+          'Robux ត្រូវបានបញ្ជូនទៅគណនី Roblox របស់អ្នករួចរាល់។'
+        );
+      } else if (
+        ['cancelled', 'failed', 'supplier_error'].includes(result.status)
+      ) {
+        finished = true;
+        clearInterval(orderCheckTimer);
+        closePaymentModal();
 
-    showOrderResult(  
-      'ការបញ្ជាទិញមិនបានជោគជ័យ',  
-      result.supplierError ||  
-      'សូមទាក់ទង Admin ដើម្បីពិនិត្យការបញ្ជាទិញរបស់អ្នក។'  
-    );  
-  }  
-} catch (error) {  
-  console.error('Order status check error:', error);  
-} finally {  
-  checking = false;  
-}
+        showOrderResult(
+          'ការបញ្ជាទិញមិនបានជោគជ័យ',
+          result.supplierError ||
+          'សូមទាក់ទង Admin ដើម្បីពិនិត្យការបញ្ជាទិញរបស់អ្នក។'
+        );
+      }
+    } catch (error) {
+      console.error('Order status check error:', error);
+    } finally {
+      checking = false;
+    }
+  };
 
-};
-
-check();
-orderCheckTimer = setInterval(check, 5000);
+  check();
+  orderCheckTimer = setInterval(check, 5000);
 }
 
 function showNotify(message){
 
-const box = document.getElementById("notifyBox");  
-const text = document.getElementById("notifyText");  
+    const box = document.getElementById("notifyBox");
+    const text = document.getElementById("notifyText");
 
-text.textContent = message;  
+    text.textContent = message;
 
-box.classList.add("show");  
+    box.classList.add("show");
 
-box.scrollIntoView({  
-    behavior:"smooth",  
-    block:"center"  
-});  
+    box.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
 
-setTimeout(()=>{  
-    box.classList.remove("show");  
-},3000);
-
+    setTimeout(()=>{
+        box.classList.remove("show");
+    },3000);
 }
 
 async function beginPayment() {
-if (!verifiedRobloxUser) {
-showNotify("សូមបញ្ចូល Roblox Username ជាមុនសិន!");
-document.getElementById('robloxLookup')
-?.scrollIntoView({ behavior: 'smooth' });
-return;
-}
+  if (!verifiedRobloxUser) {
+    showNotify("សូមបញ្ចូល Roblox Username ជាមុនសិន!");
+    document.getElementById('robloxLookup')
+      ?.scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
 
-if (!selectedRobuxPackage) {
-showNotify("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន!");
-return;
-}
+  if (!selectedRobuxPackage) {
+    showNotify("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន!");
+    return;
+  }
 
-const modal = document.getElementById('khqrModal');
-const qrImage = document.getElementById('khqrImage');
+  const modal = document.getElementById('khqrModal');
+  const qrImage = document.getElementById('khqrImage');
 
-if (qrImage) {
-qrImage.src =
-'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3031';
+  if (qrImage) {
+    qrImage.src =
+      'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3031';
 
-qrImage.onerror = () => {  
-  alert('មិនអាចទាញរូប KHQR បានទេ។');  
-};
+    qrImage.onerror = () => {
+      alert('មិនអាចទាញរូប KHQR បានទេ។');
+    };
+  }
 
-}
-
-try {
-const response = await fetch(
-'https://jn-telegram-api.azhary01966.workers.dev/order-3',
-{
-method: 'POST',
-headers: {
-'Content-Type': 'application/json'
-},
-body: JSON.stringify({
-username: verifiedRobloxUser.username,
-userId: String(verifiedRobloxUser.id),
-displayName: verifiedRobloxUser.displayName || '',
-packageName: selectedRobuxPackage.name,
-price: finalPrice || selectedRobuxPackage.price,
+  try {
+    const response = await fetch(
+      'https://jn-telegram-api.azhary01966.workers.dev/order-3',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          username: verifiedRobloxUser.username,
+          userId: String(verifiedRobloxUser.id),
+          displayName: verifiedRobloxUser.displayName || '',
+          packageName: selectedRobuxPackage.name,
+          price: finalPrice || selectedRobuxPackage.price,
 coupon: couponCode,
 discount: couponDiscount
-})
-}
-);
+        })
+      }
+    );
 
-const result = await response.json();  
+    const result = await response.json();
 
-if (!response.ok || !result.success || !result.orderId) {  
-  throw new Error(result.message || 'Telegram notification failed');  
-}  
+    if (!response.ok || !result.success || !result.orderId) {
+      throw new Error(result.message || 'Telegram notification failed');
+    }
 
-if (modal) {  
-  modal.classList.add('active');  
-  startPaymentCountdown();  
-  checkOrderStatus(result.orderId);  
+    if (modal) {
+      modal.classList.add('active');
+      startPaymentCountdown();
+      checkOrderStatus(result.orderId);
+    }
+
+  } catch (error) {
+  console.error('Telegram notification error:', error);
+  alert('បញ្ហាផ្ញើទៅ Telegram៖ ' + error.message);
+  }
 }
 
-} catch (error) {
-console.error('Telegram notification error:', error);
-alert('បញ្ហាផ្ញើទៅ Telegram៖ ' + error.message);
-}
-}
 
 function initBanner() {
-const banner = document.getElementById('banner');
-const slider = document.querySelector('.banner-slider');
+  const banner = document.getElementById('banner');
+  const slider = document.querySelector('.banner-slider');
 
-if (!banner || !slider) {
-console.warn('Banner element not found');
-return;
-}
+  if (!banner || !slider) {
+    console.warn('Banner element not found');
+    return;
+  }
 
-const bannerImages = [
-'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3001',
-'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3000',
-'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3002'
-];
+  const bannerImages = [
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3001',
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3000',
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3002'
+  ];
 
-const dots = Array.from(document.querySelectorAll('.dot'));
-let current = 0;
-let timer = null;
-let startX = 0;
-let changing = false;
+  const dots = Array.from(document.querySelectorAll('.dot'));
+  let current = 0;
+  let timer = null;
+  let startX = 0;
+  let changing = false;
 
-function updateDots() {
-dots.forEach((dot, i) => {
-dot.classList.toggle('active', i === current);
-dot.setAttribute('aria-current', i === current ? 'true' : 'false');
-});
-}
+  function updateDots() {
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+      dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+    });
+  }
 
-function showBanner(index) {
-if (changing) return;
+  function showBanner(index) {
+    if (changing) return;
 
-const next = (index + bannerImages.length) % bannerImages.length;  
-if (next === current) return;  
+    const next = (index + bannerImages.length) % bannerImages.length;
+    if (next === current) return;
 
-changing = true;  
-banner.style.opacity = '0';  
+    changing = true;
+    banner.style.opacity = '0';
 
-setTimeout(() => {  
-  current = next;  
-  banner.src = bannerImages[current];  
+    setTimeout(() => {
+      current = next;
+      banner.src = bannerImages[current];
 
-  updateDots();  
+      updateDots();
 
-  banner.onload = () => {  
-    banner.style.opacity = '1';  
-    changing = false;  
-  };  
+      banner.onload = () => {
+        banner.style.opacity = '1';
+        changing = false;
+      };
 
-  banner.onerror = () => {  
-    console.error('Banner image failed:', banner.src);  
-    banner.style.opacity = '1';  
-    changing = false;  
-  };  
-}, 400);
+      banner.onerror = () => {
+        console.error('Banner image failed:', banner.src);
+        banner.style.opacity = '1';
+        changing = false;
+      };
+    }, 400);
+  }
 
-}
+  function restartAuto() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      showBanner(current + 1);
+    }, 5000);
+  }
 
-function restartAuto() {
-clearInterval(timer);
-timer = setInterval(() => {
-showBanner(current + 1);
-}, 5000);
-}
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      showBanner(i);
+      restartAuto();
+    });
+  });
 
-dots.forEach((dot, i) => {
-dot.addEventListener('click', () => {
-showBanner(i);
-restartAuto();
-});
-});
+  slider.addEventListener('touchstart', event => {
+    if (event.touches.length) {
+      startX = event.touches[0].clientX;
+    }
+  }, { passive: true });
 
-slider.addEventListener('touchstart', event => {
-if (event.touches.length) {
-startX = event.touches[0].clientX;
-}
-}, { passive: true });
+  slider.addEventListener('touchend', event => {
+    if (!event.changedTouches.length) return;
 
-slider.addEventListener('touchend', event => {
-if (!event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - startX;
 
-const dx = event.changedTouches[0].clientX - startX;  
+    if (Math.abs(dx) > 45) {
+      showBanner(current + (dx < 0 ? 1 : -1));
+      restartAuto();
+    }
+  }, { passive: true });
 
-if (Math.abs(dx) > 45) {  
-  showBanner(current + (dx < 0 ? 1 : -1));  
-  restartAuto();  
-}
-
-}, { passive: true });
-
-current = 0;
+  current = 0;
 banner.src = bannerImages[current];
 
 updateDots();
@@ -404,44 +402,44 @@ updateDots();
 restartAuto();
 }
 async function applyCoupon() {
-if (!selectedRobuxPackage) {
-alert("សូមជ្រើសរើសកញ្ចប់ជាមុន");
-return;
-}
+  if (!selectedRobuxPackage) {
+    alert("សូមជ្រើសរើសកញ្ចប់ជាមុន");
+    return;
+  }
 
-const code = document.getElementById("couponCode").value.trim().toUpperCase();
+  const code = document.getElementById("couponCode").value.trim().toUpperCase();
 
-const res = await fetch("coupons.json");
-const coupons = await res.json();
+  const res = await fetch("coupons.json");
+  const coupons = await res.json();
 
-couponDiscount = 0;
+  couponDiscount = 0;
 
-if (coupons["10"].includes(code)) {
-couponDiscount = 10;
-} else if (coupons["20"].includes(code)) {
-couponDiscount = 20;
-} else {
-const msg = document.getElementById("couponMessage");
+  if (coupons["10"].includes(code)) {
+    couponDiscount = 10;
+  } else if (coupons["20"].includes(code)) {
+    couponDiscount = 20;
+  } else {
+    const msg = document.getElementById("couponMessage");
 
 msg.textContent = "❌ Coupon មិនត្រឹមត្រូវ";
 msg.style.color = "#ef4444";
 
 document.querySelector(".coupon-box").style.border =
 "2px solid #ef4444";
-}
+  }
 
-couponCode = code;
+  couponCode = code;
 
-const discount = selectedRobuxPackage.price * (couponDiscount / 100);
-finalPrice = selectedRobuxPackage.price - discount;
+  const discount = selectedRobuxPackage.price * (couponDiscount / 100);
+  finalPrice = selectedRobuxPackage.price - discount;
 
-document.getElementById("discountPrice").textContent =
-"-$" + discount.toFixed(2);
+  document.getElementById("discountPrice").textContent =
+    "-$" + discount.toFixed(2);
 
-document.getElementById("finalPrice").textContent =
-"$" + finalPrice.toFixed(2);
+  document.getElementById("finalPrice").textContent =
+    "$" + finalPrice.toFixed(2);
 
-const msg = document.getElementById("couponMessage");
+  const msg = document.getElementById("couponMessage");
 
 msg.textContent = "✅ Coupon បានប្រើ (" + couponDiscount + "% OFF)";
 msg.style.color = "#16a34a";
@@ -450,102 +448,101 @@ msg.style.color = "#16a34a";
 document.querySelector(".coupon-box").style.border =
 "2px solid #22c55e";
 document.addEventListener('DOMContentLoaded', () => {
-initBanner();
+  initBanner();
 
-document.getElementById('checkPlayerBtn')
-?.addEventListener('click', lookupRobloxUser);
+  document.getElementById('checkPlayerBtn')
+    ?.addEventListener('click', lookupRobloxUser);
 
-document.getElementById('player-id')
-?.addEventListener('keydown', event => {
-if (event.key === 'Enter') {
-event.preventDefault();
-lookupRobloxUser();
-}
-});
+  document.getElementById('player-id')
+    ?.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        lookupRobloxUser();
+      }
+    });
 
-document.querySelectorAll('.package-card').forEach(card => {
-card.addEventListener('click', () => selectPackage(card));
-});
+  document.querySelectorAll('.package-card').forEach(card => {
+    card.addEventListener('click', () => selectPackage(card));
+  });
 
-document.getElementById('payNow')
-?.addEventListener('click', beginPayment);
+  document.getElementById('payNow')
+    ?.addEventListener('click', beginPayment);
+  
+  document.getElementById('applyCoupon')
+  ?.addEventListener('click', applyCoupon);
+  
+  document.getElementById('closeKhqr')
+    ?.addEventListener('click', closePaymentModal);
 
-document.getElementById('applyCoupon')
-?.addEventListener('click', applyCoupon);
-
-document.getElementById('closeKhqr')
-?.addEventListener('click', closePaymentModal);
-
-document.getElementById('khqrModal')
-?.addEventListener('click', event => {
-if (event.target.id === 'khqrModal') {
-closePaymentModal();
-}
-});
+  document.getElementById('khqrModal')
+    ?.addEventListener('click', event => {
+      if (event.target.id === 'khqrModal') {
+        closePaymentModal();
+      }
+    });
 });
 /* ===== LUFFY WHITE SNOWFLAKES ❄️ ===== */
 
 document.addEventListener('DOMContentLoaded', function () {
 
-if (document.querySelector('.snow-container')) return;  
+    if (document.querySelector('.snow-container')) return;
 
-const container = document.createElement('div');  
-container.className = 'snow-container';  
+    const container = document.createElement('div');
+    container.className = 'snow-container';
 
-Object.assign(container.style, {  
-    position: 'fixed',  
-    inset: '0',  
-    overflow: 'hidden',  
-    pointerEvents: 'none',  
-    zIndex: '9998'  
-});  
+    Object.assign(container.style, {
+        position: 'fixed',
+        inset: '0',
+        overflow: 'hidden',
+        pointerEvents: 'none',
+        zIndex: '9998'
+    });
 
-document.body.appendChild(container);  
+    document.body.appendChild(container);
 
-for (let i = 0; i < 35; i++) {  
-    const snow = document.createElement('span');  
+    for (let i = 0; i < 35; i++) {
+        const snow = document.createElement('span');
 
-    snow.className = 'snow';  
-    snow.textContent = '❄️';  
+        snow.className = 'snow';
+        snow.textContent = '❄️';
 
-    snow.style.left = Math.random() * 100 + 'vw';  
-    snow.style.fontSize = (12 + Math.random() * 14) + 'px';  
-    snow.style.animationDuration = (6 + Math.random() * 10) + 's';  
-    snow.style.animationDelay = (Math.random() * 10) + 's';  
+        snow.style.left = Math.random() * 100 + 'vw';
+        snow.style.fontSize = (12 + Math.random() * 14) + 'px';
+        snow.style.animationDuration = (6 + Math.random() * 10) + 's';
+        snow.style.animationDelay = (Math.random() * 10) + 's';
 
-    container.appendChild(snow);  
-}
-
+        container.appendChild(snow);
+    }
 });
 async function saveQrCode() {
-const img = document.getElementById('khqrImage');
+  const img = document.getElementById('khqrImage');
 
-if (!img || !img.src) {
-alert('រកមិនឃើញរូប QR ទេ!');
-return;
-}
+  if (!img || !img.src) {
+    alert('រកមិនឃើញរូប QR ទេ!');
+    return;
+  }
 
-try {
-const response = await fetch(img.src);
+  try {
+    const response = await fetch(img.src);
 
-if (!response.ok) throw new Error('Download failed');  
+    if (!response.ok) throw new Error('Download failed');
 
-const blob = await response.blob();  
-const url = URL.createObjectURL(blob);  
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
 
-const link = document.createElement('a');  
-link.href = url;  
-link.download = 'LUFFY-KHQR.png';  
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'LUFFY-KHQR.png';
 
-document.body.appendChild(link);  
-link.click();  
-link.remove();  
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
 
-setTimeout(() => URL.revokeObjectURL(url), 5000);
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
 
-} catch (error) {
-alert('មិនអាច Save QR បានទេ។ សូមពិនិត្យការភ្ជាប់រូប QR។');
-}
+  } catch (error) {
+    alert('មិនអាច Save QR បានទេ។ សូមពិនិត្យការភ្ជាប់រូប QR។');
+  }
 }
 
 window.saveQrCode = saveQrCode;
