@@ -414,7 +414,7 @@ function initBanner() {
       banner.src = bannerImages[current];
 
 },400);
-
+  }
   function restartAuto() {
     clearInterval(timer);
     timer = setInterval(() => {
