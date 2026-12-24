@@ -399,8 +399,13 @@ async function applyCoupon() {
   } else if (coupons["20"].includes(code)) {
     couponDiscount = 20;
   } else {
-    document.getElementById("couponMessage").textContent = "❌ Coupon មិនត្រឹមត្រូវ";
-    return;
+    const msg = document.getElementById("couponMessage");
+
+msg.textContent = "❌ Coupon មិនត្រឹមត្រូវ";
+msg.style.color = "#ef4444";
+
+document.querySelector(".coupon-box").style.border =
+"2px solid #ef4444";
   }
 
   couponCode = code;
@@ -414,9 +419,14 @@ async function applyCoupon() {
   document.getElementById("finalPrice").textContent =
     "$" + finalPrice.toFixed(2);
 
-  document.getElementById("couponMessage").textContent =
-    "✅ បញ្ចុះតម្លៃ " + couponDiscount + "%";
+  const msg = document.getElementById("couponMessage");
+
+msg.textContent = "✅ Coupon បានប្រើ (" + couponDiscount + "% OFF)";
+msg.style.color = "#16a34a";
 }
+
+document.querySelector(".coupon-box").style.border =
+"2px solid #22c55e";
 document.addEventListener('DOMContentLoaded', () => {
   initBanner();
 
