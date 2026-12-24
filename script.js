@@ -351,12 +351,11 @@ msg.style.color = "#16a34a";
 
 }
 
-const couponBox = document.querySelector(".coupon-box");
+document.querySelector(".coupon-box")?.style.setProperty(
+  "border",
+  "2px solid #22c55e"
+);
 
-if(couponBox){
-    couponBox.style.border =
-    "2px solid #22c55c";
-}
 function initBanner() {
   const banner = document.getElementById('banner');
   const slider = document.querySelector('.banner-slider');
