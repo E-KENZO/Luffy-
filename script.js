@@ -390,8 +390,8 @@ function initBanner() {
     banner.style.opacity = '0';
 
     setTimeout(() => {
+
       current = next;
-      banner.src = bannerImages[current];
 
       updateDots();
 
@@ -405,8 +405,10 @@ function initBanner() {
         banner.style.opacity = '1';
         changing = false;
       };
-    }, 400);
-  }
+
+      banner.src = bannerImages[current];
+
+},400);
 
   function restartAuto() {
     clearInterval(timer);
