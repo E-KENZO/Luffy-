@@ -2328,3 +2328,31 @@ header .menu-btn span,
     font-weight:800;
     font-size:18px;
 }
+.coupon-box{
+    margin-top:20px !important;
+    padding:18px !important;
+    background:#fff !important;
+    border-radius:18px !important;
+    box-shadow:0 8px 20px rgba(0,0,0,.08) !important;
+}
+
+.coupon-box input{
+    width:100% !important;
+    height:50px !important;
+    border:2px solid #ddd !important;
+    border-radius:12px !important;
+    padding:0 15px !important;
+    margin-bottom:10px !important;
+    box-sizing:border-box;
+}
+
+#applyCoupon{
+    width:100% !important;
+    height:50px !important;
+    border:none !important;
+    border-radius:12px !important;
+    background:#5b21b6 !important;
+    color:#fff !important;
+    font-size:16px !important;
+    font-weight:bold !important;
+}
