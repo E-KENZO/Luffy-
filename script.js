@@ -9,7 +9,10 @@ let verifiedRobloxUser = null;
 let selectedRobuxPackage = null;
 let paymentTimer = null;
 let countdownSeconds = 120;
-
+/* ===== COUPON ===== */
+let couponDiscount = 0;
+let couponCode = "";
+let finalPrice = 0;
 function openMenu() { document.getElementById('side-menu')?.classList.add('active'); }
 function closeMenu() { document.getElementById('side-menu')?.classList.remove('active'); }
 window.openMenu = openMenu;
