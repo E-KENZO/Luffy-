@@ -414,9 +414,7 @@ async function applyCoupon() {
 
   const code = document.getElementById("couponCode").value.trim().toUpperCase();
 
-  const res = await fetch("coupons.json");
-  const coupons = await res.json();
-
+  
   couponDiscount = 0;
 
     if (coupons["10"].includes(code)) {
