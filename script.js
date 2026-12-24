@@ -245,7 +245,7 @@ function showNotify(message){
 
 async function beginPayment() {
   if (!verifiedRobloxUser) {
-    alert('សូមបញ្ចូល Roblox Username ជាមុនសិន!');
+    showNotify("សូមបញ្ចូល Roblox Username ជាមុនសិន!");
     document.getElementById('robloxLookup')
       ?.scrollIntoView({ behavior: 'smooth' });
     return;
