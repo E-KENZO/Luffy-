@@ -421,7 +421,8 @@ async function applyCoupon() {
   }
 
   const code = document.getElementById("couponCode").value.trim().toUpperCase();
-
+console.log("client:", supabaseClient);
+console.log("code:", code);
 const { data, error } = await supabaseClient
   .from("coupons")
   .select("*")
