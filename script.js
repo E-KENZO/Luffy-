@@ -426,7 +426,7 @@ console.log("code:", code);
 const { data, error } = await supabaseClient
   .from("coupons")
   .select("*")
-  .eq("code", code)
+  .ilike("code", code)
   .single();
 
 if (data) {
