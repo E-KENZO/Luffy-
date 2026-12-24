@@ -349,9 +349,14 @@ msg.textContent = "✅ Coupon បានប្រើ (" + couponDiscount + "% OFF
 msg.style.color = "#16a34a";
 }
 
-document.querySelector(".coupon-box").style.border =
-"2px solid #22c55e";
+}
 
+const couponBox = document.querySelector(".coupon-box");
+
+if(couponBox){
+    couponBox.style.border =
+    "2px solid #22c55c";
+}
 function initBanner() {
   const banner = document.getElementById('banner');
   const slider = document.querySelector('.banner-slider');
