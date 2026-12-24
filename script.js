@@ -108,11 +108,25 @@ function selectPackage(card) {
   }
   document.querySelectorAll('.package-card').forEach(item => item.classList.remove('selected'));
   card.classList.add('selected');
-  selectedRobuxPackage = { name: card.dataset.name, price: Number(card.dataset.price) };
-  document.getElementById('selectedPackage').textContent = selectedRobuxPackage.name;
-  document.getElementById('selectedPrice').textContent = `$${selectedRobuxPackage.price.toFixed(2)}`;
-}
+  selectedRobuxPackage = {
+  name: card.dataset.name,
+  price: Number(card.dataset.price)
+};
 
+document.getElementById('selectedPackage').textContent =
+selectedRobuxPackage.name;
+
+document.getElementById('selectedPrice').textContent =
+`$${selectedRobuxPackage.price.toFixed(2)}`;
+
+finalPrice = selectedRobuxPackage.price;
+
+document.getElementById("finalPrice").textContent =
+"$" + finalPrice.toFixed(2);
+
+document.getElementById("discountPrice").textContent =
+"$0.00";
+}
 function startPaymentCountdown() {
   clearInterval(paymentTimer);
   countdownSeconds = 120;
