@@ -2421,3 +2421,30 @@ header .menu-btn span,
     color:#222;
     font-weight:bold;
 }
+.notify-box{
+    display:none;
+    margin:15px 16px;
+    padding:16px;
+    border-radius:16px;
+    background:#ef4444;
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    box-shadow:0 10px 25px rgba(239,68,68,.3);
+    animation:slideDown .3s ease;
+}
+
+.notify-box.show{
+    display:block;
+}
+
+@keyframes slideDown{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
