@@ -2513,3 +2513,39 @@ header .menu-btn span,
     box-shadow:
     0 6px 15px rgba(0,0,0,.15);
 }
+.payment-action-btn{
+
+width:85%;
+max-width:380px;
+height:50px;
+
+margin:12px auto;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+border:none;
+border-radius:18px;
+
+background:linear-gradient(135deg,#2563eb,#38bdf8);
+
+color:white;
+
+font-size:16px;
+font-weight:800;
+
+box-shadow:0 6px 15px rgba(37,99,235,.25);
+
+cursor:pointer;
+
+transition:.2s;
+
+}
+
+
+.payment-action-btn:active{
+
+transform:scale(.96);
+
+}
