@@ -18,6 +18,14 @@ const SUPABASE_URL =
 
 const SUPABASE_KEY =
 "sb_publishable_ABkqvkiGc7mQyLg__pNorQ_c2mbWRFi";
+let supabaseClient = null;
+
+if (window.supabase) {
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+}
 function openMenu() { document.getElementById('side-menu')?.classList.add('active'); }
 function closeMenu() { document.getElementById('side-menu')?.classList.remove('active'); }
 window.openMenu = openMenu;
