@@ -379,6 +379,42 @@ function initBanner() {
   updateDots();
   restartAuto();
 }
+async function applyCoupon() {
+  if (!selectedRobuxPackage) {
+    alert("សូមជ្រើសរើសកញ្ចប់ជាមុន");
+    return;
+  }
+
+  const code = document.getElementById("couponCode").value.trim().toUpperCase();
+
+  const res = await fetch("coupons.json");
+  const coupons = await res.json();
+
+  couponDiscount = 0;
+
+  if (coupons["10"].includes(code)) {
+    couponDiscount = 10;
+  } else if (coupons["20"].includes(code)) {
+    couponDiscount = 20;
+  } else {
+    document.getElementById("couponMessage").textContent = "❌ Coupon មិនត្រឹមត្រូវ";
+    return;
+  }
+
+  couponCode = code;
+
+  const discount = selectedRobuxPackage.price * (couponDiscount / 100);
+  finalPrice = selectedRobuxPackage.price - discount;
+
+  document.getElementById("discountPrice").textContent =
+    "-$" + discount.toFixed(2);
+
+  document.getElementById("finalPrice").textContent =
+    "$" + finalPrice.toFixed(2);
+
+  document.getElementById("couponMessage").textContent =
+    "✅ បញ្ចុះតម្លៃ " + couponDiscount + "%";
+}
 document.addEventListener('DOMContentLoaded', () => {
   initBanner();
 
