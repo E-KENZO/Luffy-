@@ -427,6 +427,7 @@ async function applyCoupon() {
     }
 
     const box = document.querySelector(".coupon-box");
+
     if(box){
         box.style.border = "2px solid #ef4444";
     }
