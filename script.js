@@ -305,7 +305,52 @@ discount: couponDiscount
   alert('បញ្ហាផ្ញើទៅ Telegram៖ ' + error.message);
   }
 }
+async function applyCoupon() {
+  if (!selectedRobuxPackage) {
+    alert("សូមជ្រើសរើសកញ្ចប់ជាមុន");
+    return;
+  }
 
+  const code = document.getElementById("couponCode").value.trim().toUpperCase();
+
+  const res = await fetch("coupons.json");
+  const coupons = await res.json();
+
+  couponDiscount = 0;
+
+  if (coupons["10"].includes(code)) {
+    couponDiscount = 10;
+  } else if (coupons["20"].includes(code)) {
+    couponDiscount = 20;
+  } else {
+    const msg = document.getElementById("couponMessage");
+
+msg.textContent = "❌ Coupon មិនត្រឹមត្រូវ";
+msg.style.color = "#ef4444";
+
+document.querySelector(".coupon-box").style.border =
+"2px solid #ef4444";
+  }
+
+  couponCode = code;
+
+  const discount = selectedRobuxPackage.price * (couponDiscount / 100);
+  finalPrice = selectedRobuxPackage.price - discount;
+
+  document.getElementById("discountPrice").textContent =
+    "-$" + discount.toFixed(2);
+
+  document.getElementById("finalPrice").textContent =
+    "$" + finalPrice.toFixed(2);
+
+  const msg = document.getElementById("couponMessage");
+
+msg.textContent = "✅ Coupon បានប្រើ (" + couponDiscount + "% OFF)";
+msg.style.color = "#16a34a";
+}
+
+document.querySelector(".coupon-box").style.border =
+"2px solid #22c55e";
 
 function initBanner() {
   const banner = document.getElementById('banner');
@@ -395,58 +440,13 @@ function initBanner() {
   }, { passive: true });
 
   current = 0;
-banner.src = bannerImages[current];
+banner.src = bannerImages[0];
 
 updateDots();
 
 restartAuto();
 }
-async function applyCoupon() {
-  if (!selectedRobuxPackage) {
-    alert("សូមជ្រើសរើសកញ្ចប់ជាមុន");
-    return;
-  }
 
-  const code = document.getElementById("couponCode").value.trim().toUpperCase();
-
-  const res = await fetch("coupons.json");
-  const coupons = await res.json();
-
-  couponDiscount = 0;
-
-  if (coupons["10"].includes(code)) {
-    couponDiscount = 10;
-  } else if (coupons["20"].includes(code)) {
-    couponDiscount = 20;
-  } else {
-    const msg = document.getElementById("couponMessage");
-
-msg.textContent = "❌ Coupon មិនត្រឹមត្រូវ";
-msg.style.color = "#ef4444";
-
-document.querySelector(".coupon-box").style.border =
-"2px solid #ef4444";
-  }
-
-  couponCode = code;
-
-  const discount = selectedRobuxPackage.price * (couponDiscount / 100);
-  finalPrice = selectedRobuxPackage.price - discount;
-
-  document.getElementById("discountPrice").textContent =
-    "-$" + discount.toFixed(2);
-
-  document.getElementById("finalPrice").textContent =
-    "$" + finalPrice.toFixed(2);
-
-  const msg = document.getElementById("couponMessage");
-
-msg.textContent = "✅ Coupon បានប្រើ (" + couponDiscount + "% OFF)";
-msg.style.color = "#16a34a";
-}
-
-document.querySelector(".coupon-box").style.border =
-"2px solid #22c55e";
 document.addEventListener('DOMContentLoaded', () => {
   initBanner();
 
