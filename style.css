@@ -2448,3 +2448,39 @@ header .menu-btn span,
         transform:translateY(0);
     }
 }
+.khqr-action-btn,
+.receipt-btn {
+    width: 85%;
+    height: 48px;
+    margin: 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #38bdf8
+    );
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    border: none;
+    cursor: pointer;
+
+    box-shadow:
+    0 6px 15px rgba(0,0,0,.15);
+
+    transition: .2s;
+}
+
+
+.khqr-action-btn:active,
+.receipt-btn:active {
+    transform: scale(.96);
+}
