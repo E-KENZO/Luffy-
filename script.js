@@ -252,7 +252,7 @@ async function beginPayment() {
   }
 
   if (!selectedRobuxPackage) {
-    alert('សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន');
+    showNotify("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន!");
     return;
   }
 
