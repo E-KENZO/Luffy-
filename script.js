@@ -13,6 +13,11 @@ let countdownSeconds = 120;
 let couponDiscount = 0;
 let couponCode = "";
 let finalPrice = 0;
+const SUPABASE_URL =
+"https://qwhewfjrlemwlrrjprws.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_ABkqvkiGc7mQyLg__pNorQ_c2mbWRFi";
 function openMenu() { document.getElementById('side-menu')?.classList.add('active'); }
 function closeMenu() { document.getElementById('side-menu')?.classList.remove('active'); }
 window.openMenu = openMenu;
