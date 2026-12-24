@@ -305,6 +305,102 @@ discount: couponDiscount
   alert('បញ្ហាផ្ញើទៅ Telegram៖ ' + error.message);
   }
 }
+
+
+function initBanner() {
+  const banner = document.getElementById('banner');
+  const slider = document.querySelector('.banner-slider');
+
+  if (!banner || !slider) {
+    console.warn('Banner element not found');
+    return;
+  }
+
+  const bannerImages = [
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3001',
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3000',
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3002'
+  ];
+
+  const dots = Array.from(document.querySelectorAll('.dot'));
+  let current = 0;
+  let timer = null;
+  let startX = 0;
+  let changing = false;
+
+  function updateDots() {
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+      dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+    });
+  }
+
+  function showBanner(index) {
+    if (changing) return;
+
+    const next = (index + bannerImages.length) % bannerImages.length;
+    if (next === current) return;
+
+    changing = true;
+    banner.style.opacity = '0';
+
+    setTimeout(() => {
+      current = next;
+      banner.src = bannerImages[current];
+
+      updateDots();
+
+      banner.onload = () => {
+        banner.style.opacity = '1';
+        changing = false;
+      };
+
+      banner.onerror = () => {
+        console.error('Banner image failed:', banner.src);
+        banner.style.opacity = '1';
+        changing = false;
+      };
+    }, 400);
+  }
+
+  function restartAuto() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      showBanner(current + 1);
+    }, 5000);
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      showBanner(i);
+      restartAuto();
+    });
+  });
+
+  slider.addEventListener('touchstart', event => {
+    if (event.touches.length) {
+      startX = event.touches[0].clientX;
+    }
+  }, { passive: true });
+
+  slider.addEventListener('touchend', event => {
+    if (!event.changedTouches.length) return;
+
+    const dx = event.changedTouches[0].clientX - startX;
+
+    if (Math.abs(dx) > 45) {
+      showBanner(current + (dx < 0 ? 1 : -1));
+      restartAuto();
+    }
+  }, { passive: true });
+
+  current = 0;
+banner.src = bannerImages[current];
+
+updateDots();
+
+restartAuto();
+}
 async function applyCoupon() {
   if (!selectedRobuxPackage) {
     alert("សូមជ្រើសរើសកញ្ចប់ជាមុន");
@@ -349,110 +445,12 @@ msg.textContent = "✅ Coupon បានប្រើ (" + couponDiscount + "% OFF
 msg.style.color = "#16a34a";
 }
 
+const couponBox = document.querySelector(".coupon-box");
+
+if(couponBox){
+    couponBox.style.border =
+    "2px solid #22c55e";
 }
-
-document.querySelector(".coupon-box")?.style.setProperty(
-  "border",
-  "2px solid #22c55e"
-);
-
-function initBanner() {
-  const banner = document.getElementById('banner');
-  const slider = document.querySelector('.banner-slider');
-
-  if (!banner || !slider) {
-    console.warn('Banner element not found');
-    return;
-  }
-
-  const bannerImages = [
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3001',
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3000',
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3002'
-  ];
-
-  const dots = Array.from(document.querySelectorAll('.dot'));
-  let current = 0;
-  let timer = null;
-  let startX = 0;
-  let changing = false;
-
-  function updateDots() {
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === current);
-      dot.setAttribute('aria-current', i === current ? 'true' : 'false');
-    });
-  }
-
-  function showBanner(index) {
-    if (changing) return;
-
-    const next = (index + bannerImages.length) % bannerImages.length;
-    if (next === current) return;
-
-    changing = true;
-    banner.style.opacity = '0';
-
-    setTimeout(() => {
-
-      current = next;
-
-      updateDots();
-
-      banner.onload = () => {
-        banner.style.opacity = '1';
-        changing = false;
-      };
-
-      banner.onerror = () => {
-        console.error('Banner image failed:', banner.src);
-        banner.style.opacity = '1';
-        changing = false;
-      };
-
-      banner.src = bannerImages[current];
-
-},400);
-  }
-  function restartAuto() {
-    clearInterval(timer);
-    timer = setInterval(() => {
-      showBanner(current + 1);
-    }, 5000);
-  }
-
-  dots.forEach((dot, i) => {
-    dot.addEventListener('click', () => {
-      showBanner(i);
-      restartAuto();
-    });
-  });
-
-  slider.addEventListener('touchstart', event => {
-    if (event.touches.length) {
-      startX = event.touches[0].clientX;
-    }
-  }, { passive: true });
-
-  slider.addEventListener('touchend', event => {
-    if (!event.changedTouches.length) return;
-
-    const dx = event.changedTouches[0].clientX - startX;
-
-    if (Math.abs(dx) > 45) {
-      showBanner(current + (dx < 0 ? 1 : -1));
-      restartAuto();
-    }
-  }, { passive: true });
-
-  current = 0;
-banner.src = bannerImages[0];
-
-updateDots();
-
-restartAuto();
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   initBanner();
 
@@ -552,11 +550,3 @@ async function saveQrCode() {
 }
 
 window.saveQrCode = saveQrCode;
-window.onerror = function(message, source, line){
-    alert(
-      "JS Error:\n" +
-      message +
-      "\nLine: " +
-      line
-    );
-};
