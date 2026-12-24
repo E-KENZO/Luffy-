@@ -75,8 +75,51 @@
   <label class="pay-card"><img src="assets/icons/aba.png" class="pay-logo" alt="ABA"><div class="pay-info"><h3>ABA Bank</h3><p>Scan with ABA App</p></div><input type="radio" name="payment" value="aba" checked></label>
   <label class="pay-card"><img src="assets/icons/acleda.png" class="pay-logo" alt="ACLEDA"><div class="pay-info"><h3>ACLEDA Bank</h3><p>Mobile Banking</p></div><input type="radio" name="payment" value="acleda"></label>
   <label class="pay-card"><img src="assets/icons/khqr.png" class="pay-logo" alt="KHQR"><div class="pay-info"><h3>KHQR</h3><p>Universal QR Payment</p></div><input type="radio" name="payment" value="khqr"></label>
-  <div class="summary-card"><div class="summary-row"><span id="selectedPackage">មិនទាន់ជ្រើសរើស</span><span id="selectedPrice">$0.00</span></div><div class="summary-row"><span>Roblox Username</span><span id="summaryUsername">-</span></div></div>
-  <button id="payNow" class="pay-btn" type="button">បន្តបង់ប្រាក់</button>
+  <div class="summary-card">
+    <div class="summary-row">
+    <span id="selectedPackage">មិនទាន់ជ្រើសរើស</span>
+    <span id="selectedPrice">$0.00</span>
+</div>
+
+<div class="summary-row">
+    <span>Roblox Username</span>
+    <span id="summaryUsername">-</span>
+</div>
+
+</div>
+
+<div class="coupon-box">
+
+    <h3> គូប៉ុង </h3>
+
+    <input
+        type="text"
+        id="couponCode"
+        placeholder="Enter Coupon Code">
+
+    <button
+        type="button"
+        id="applyCoupon">
+        Apply Coupon
+    </button>
+
+    <p id="couponMessage"></p>
+
+    <div class="summary-row">
+        <span>Discount</span>
+        <span id="discountPrice">$0.00</span>
+    </div>
+
+    <div class="summary-row">
+        <span>Final Price</span>
+        <span id="finalPrice">$0.00</span>
+    </div>
+
+</div>
+
+<button id="payNow" class="pay-btn" type="button">
+    បន្តបង់ប្រាក់
+</button>
 </section>
 
 <div id="khqrModal" class="khqr-modal">
