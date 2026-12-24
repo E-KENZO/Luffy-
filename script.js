@@ -422,19 +422,24 @@ async function applyCoupon() {
 
   const code = document.getElementById("couponCode").value.trim().toUpperCase();
 
-  
-  if (data) {
-    couponDiscount = data.discount;
+const { data, error } = await supabaseClient
+  .from("coupons")
+  .select("*")
+  .eq("code", code)
+  .single();
+
+if (data) {
+  couponDiscount = data.discount;
 } else {
-    const msg = document.getElementById("couponMessage");
+  const msg = document.getElementById("couponMessage");
 
-    if(msg){
-        msg.textContent = "❌ Coupon មិនត្រឹមត្រូវ";
-        msg.style.color = "#ef4444";
-    }
-
-    return;
+  if(msg){
+      msg.textContent = "❌ Coupon មិនត្រឹមត្រូវ";
+      msg.style.color = "#ef4444";
   }
+
+  return;
+}
 
   couponCode = code;
 
