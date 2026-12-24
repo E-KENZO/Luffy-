@@ -88,29 +88,59 @@
 
 </div>
 
-<div class="coupon-box">
+<div class="coupon-box"
+style="
+margin-top:20px;
+padding:18px;
+background:#ffffff;
+border:2px solid #6c2cff;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+">
 
-    <h3> គូប៉ុង </h3>
+    <h3 style="margin-bottom:15px;color:#6c2cff;">
+        គូប៉ុង
+    </h3>
 
     <input
         type="text"
         id="couponCode"
-        placeholder="Enter Coupon Code">
+        placeholder="Enter Coupon Code"
+        style="
+        width:100%;
+        height:50px;
+        padding:0 15px;
+        border:2px solid #ddd;
+        border-radius:12px;
+        font-size:16px;
+        margin-bottom:12px;
+        ">
 
     <button
         type="button"
-        id="applyCoupon">
-        Apply Coupon
+        id="applyCoupon"
+        style="
+        width:100%;
+        height:50px;
+        border:none;
+        border-radius:12px;
+        background:#6c2cff;
+        color:#fff;
+        font-size:16px;
+        font-weight:bold;
+        margin-bottom:15px;
+        ">
+        Apply 
     </button>
 
     <p id="couponMessage"></p>
 
-    <div class="summary-row">
+    <div style="display:flex;justify-content:space-between;margin-top:10px;color:#222;font-weight:bold;">
         <span>Discount</span>
         <span id="discountPrice">$0.00</span>
     </div>
 
-    <div class="summary-row">
+    <div style="display:flex;justify-content:space-between;margin-top:10px;color:#222;font-weight:bold;">
         <span>Final Price</span>
         <span id="finalPrice">$0.00</span>
     </div>
