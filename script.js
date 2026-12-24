@@ -418,14 +418,20 @@ async function applyCoupon() {
     couponDiscount = 10;
   } else if (coupons["20"].includes(code)) {
     couponDiscount = 20;
-  } else {
+  else {
     const msg = document.getElementById("couponMessage");
 
-msg.textContent = "❌ Coupon មិនត្រឹមត្រូវ";
-msg.style.color = "#ef4444";
+    if(msg){
+        msg.textContent = "❌ Coupon មិនត្រឹមត្រូវ";
+        msg.style.color = "#ef4444";
+    }
 
-document.querySelector(".coupon-box").style.border =
-"2px solid #ef4444";
+    const box = document.querySelector(".coupon-box");
+    if(box){
+        box.style.border = "2px solid #ef4444";
+    }
+
+    return;
   }
 
   couponCode = code;
