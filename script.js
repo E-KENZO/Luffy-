@@ -435,7 +435,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('payNow')
     ?.addEventListener('click', beginPayment);
-
+  
+  document.getElementById('applyCoupon')
+  ?.addEventListener('click', applyCoupon);
+  
   document.getElementById('closeKhqr')
     ?.addEventListener('click', closePaymentModal);
 
