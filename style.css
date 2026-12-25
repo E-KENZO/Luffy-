@@ -2549,3 +2549,19 @@ transition:.2s;
 transform:scale(.96);
 
 }
+.spinner{
+    display:inline-block;
+    width:16px;
+    height:16px;
+    margin-right:8px;
+    border:2px solid rgba(255,255,255,.35);
+    border-top:2px solid #fff;
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+    vertical-align:middle;
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
