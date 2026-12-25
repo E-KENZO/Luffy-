@@ -508,10 +508,8 @@ async function applyCoupon() {
       couponDiscount +
       "%)";
 
-      msg.style.color="#16a34a";
 
-    }
-
+  
 
   } catch(error){
 
