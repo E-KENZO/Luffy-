@@ -415,48 +415,111 @@ updateDots();
 restartAuto();
 }
 async function applyCoupon() {
+
   if (!selectedRobuxPackage) {
     alert("សូមជ្រើសរើសកញ្ចប់ជាមុន");
     return;
   }
 
-  const code = document.getElementById("couponCode").value.trim().toUpperCase();
-console.log("client:", supabaseClient);
-console.log("code:", code);
-const { data, error } = await supabaseClient
-  .from("coupons")
-  .select("*")
-  .ilike("code", code)
-  .single();
 
-if (data) {
-  couponDiscount = data.discount;
-} else {
-  const msg = document.getElementById("couponMessage");
+  const code =
+    document.getElementById("couponCode")
+    .value
+    .trim()
+    .toUpperCase();
 
-  if(msg){
-      msg.textContent = "❌ Coupon មិនត្រឹមត្រូវ";
-      msg.style.color = "#ef4444";
+
+  if(!code){
+    alert("សូមបញ្ចូល Coupon");
+    return;
   }
 
-  return;
-}
 
-  couponCode = code;
+  try {
 
-  const discount = selectedRobuxPackage.price * (couponDiscount / 100);
-  finalPrice = selectedRobuxPackage.price - discount;
+    const res = await fetch(
+      "https://qwhewfjrlemwlrrjprws.supabase.co";
+      {
+        method:"POST",
 
-  document.getElementById("discountPrice").textContent =
+        headers:{
+          "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+          code: code
+        })
+
+      }
+    );
+
+
+    const data = await res.json();
+
+
+    if(!data.success){
+
+      const msg =
+      document.getElementById("couponMessage");
+
+      if(msg){
+        msg.textContent =
+        "❌ " + data.message;
+        msg.style.color="#ef4444";
+      }
+
+      return;
+    }
+
+
+    couponDiscount = data.discount;
+
+    couponCode = code;
+
+
+    const discount =
+    selectedRobuxPackage.price *
+    (couponDiscount / 100);
+
+
+    finalPrice =
+    selectedRobuxPackage.price -
+    discount;
+
+
+    document.getElementById("discountPrice")
+    .textContent =
     "-$" + discount.toFixed(2);
 
-  document.getElementById("finalPrice").textContent =
+
+    document.getElementById("finalPrice")
+    .textContent =
     "$" + finalPrice.toFixed(2);
 
-  const msg = document.getElementById("couponMessage");
 
-msg.textContent = "✅ Coupon បានប្រើ (" + couponDiscount + "% )";
-msg.style.color = "#16a34a";
+    const msg =
+    document.getElementById("couponMessage");
+
+
+    if(msg){
+
+      msg.textContent =
+      "✅ Coupon បានប្រើ (" +
+      couponDiscount +
+      "%)";
+
+      msg.style.color="#16a34a";
+
+    }
+
+
+  } catch(error){
+
+    console.error(error);
+
+    alert("Coupon API Error");
+
+  }
 
 }
   
