@@ -1,3 +1,11 @@
+window.onerror = function(message, source, line){
+  alert(
+    "JS Error:\n" +
+    message +
+    "\nLine: " +
+    line
+  );
+};
 /* E-KENZO Roblox Top Up frontend */
 'use strict';
 
