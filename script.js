@@ -508,7 +508,7 @@ async function applyCoupon() {
       couponDiscount +
       "%)";
 
-
+    }
   
 
   } catch(error){
