@@ -1,13 +1,3 @@
-window.onerror = function(message, source, line){
-  alert(
-    "JS Error:\n" +
-    message +
-    "\nLine: " +
-    line
-  );
-};
-/* E-KENZO Roblox Top Up frontend */
-'use strict';
 
 // Cloudflare Worker proxy configured for this store. The Worker must be deployed
 // and accept POST /lookup with JSON { username: "RobloxUsername" }.
