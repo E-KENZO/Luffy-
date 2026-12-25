@@ -1,10 +1,42 @@
 'use strict';
 
-document.onclick = function (e) {
+const COUPON_API =
+'https://jn-coupon-api.azhary01966.workers.dev';
 
-  if (e.target && e.target.id === 'applyCoupon') {
+document.onclick = async function (e) {
 
-    alert("Apply Button ដំណើរការ ✅");
+  if (e.target.id !== 'applyCoupon') return;
+
+  const code = document
+    .getElementById('couponCode')
+    .value
+    .trim()
+    .toUpperCase();
+
+  if (!code) {
+    alert("សូមបញ្ចូល Coupon");
+    return;
+  }
+
+  try {
+
+    const res = await fetch(COUPON_API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        code: code
+      })
+    });
+
+    const data = await res.json();
+
+    alert(JSON.stringify(data));
+
+  } catch (err) {
+
+    alert("API Error");
 
   }
 
