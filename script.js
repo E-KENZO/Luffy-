@@ -436,21 +436,20 @@ async function applyCoupon() {
   try {
 
     const res = await fetch(
-      "https://qwhewfjrlemwlrrjprws.supabase.co";
-      {
-        method:"POST",
+  "https://jn-coupon-api.azhary01966.workers.dev",
+  {
+    method:"POST",
 
-        headers:{
-          "Content-Type":"application/json"
-        },
+    headers:{
+      "Content-Type":"application/json"
+    },
 
-        body:JSON.stringify({
-          code: code
-        })
+    body:JSON.stringify({
+      code: code
+    })
 
-      }
-    );
-
+  }
+);
 
     const data = await res.json();
 
