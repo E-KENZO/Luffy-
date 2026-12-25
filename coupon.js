@@ -32,7 +32,7 @@ document.onclick = async function (e) {
 
     const data = await res.json();
 
-    alert(JSON.stringify(data));
+    // alert(JSON.stringify(data));
 
   } catch (err) {
 
