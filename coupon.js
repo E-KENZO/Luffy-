@@ -1,1 +1,11 @@
-alert("coupon.js បាន Load");
+'use strict';
+
+document.onclick = function (e) {
+
+  if (e.target && e.target.id === 'applyCoupon') {
+
+    alert("Apply Button ដំណើរការ ✅");
+
+  }
+
+};
