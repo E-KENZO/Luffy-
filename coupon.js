@@ -19,7 +19,9 @@ document.onclick = async function (e) {
   }
 
   try {
-
+const btn = document.getElementById("applyCoupon");
+btn.disabled = true;
+btn.textContent = "កំពុងពិនិត្យ...";
     const res = await fetch(COUPON_API, {
       method: "POST",
       headers: {
@@ -31,11 +33,14 @@ document.onclick = async function (e) {
     });
 
     const data = await res.json();
-
+btn.disabled = false;
+btn.textContent = "Apply";
     // alert(JSON.stringify(data));
 
   } catch (err) {
-
+btn.disabled = false;
+btn.textContent = "Apply";
+alert("API Error");
     alert("API Error");
 
   }
