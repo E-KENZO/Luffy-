@@ -576,7 +576,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const snow = document.createElement('span');
 
         snow.className = 'snow';
-        snow.textContent = '❄️';
+        snow.textContent = '💧';
 
         snow.style.left = Math.random() * 100 + 'vw';
         snow.style.fontSize = (12 + Math.random() * 14) + 'px';
