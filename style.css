@@ -472,7 +472,7 @@ font-size:17px;
 
     padding:14px 18px;
 
-    background:linear-gradient(120deg,#168BFA 0%,#35C5F0 50%,#B9F3FF 100%) !important;
+    background:linear-gradient(120deg,#FFD54F 0%,#FF9800 50%,#B9F3FF 100%) !important;
 
     border-radius:0 0 22px 22px;
 
@@ -726,7 +726,7 @@ font-size:17px;
     width:100%;
     height:5px;
 
-    background:linear-gradient(90deg,#7c3aed,#4f46e5);
+    background: linear-gradient(95deg, #FFD54F, #FF9800);
 }
 
 /* =========================
