@@ -10,7 +10,7 @@
 
 body{
     font-family:Arial,sans-serif;
-    background: linear-gradient(135deg, #e0f7fa, #b2ebf2, #80deea);
+    background: linear-gradient(135deg, #FFD54F, #FF9800);
     color:#fff;
     overflow-x:hidden;
     min-height:100vh;
@@ -26,29 +26,7 @@ img{
     display:block;
 }
 
-/* ===== Snow ===== */
 
-.snow{
-    position:fixed;
-    top:-10px;
-    width:6px;
-    height:6px;
-    background: #ffffff;
-    border-radius:50%;
-    opacity:.9;
-    pointer-events:none;
-    animation:snowFall linear infinite;
-    z-index:9999;
-}
-
-@keyframes snowFall{
-    from{
-        transform:translateY(-10px);
-    }
-    to{
-        transform:translateY(110vh);
-    }
-}
 
 /* ======================================
    SECTION
